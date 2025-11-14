@@ -4,8 +4,12 @@ import { RouterModule, Routes } from '@angular/router';
 export const routes: Routes = [
   {
     path: '',
-    redirectTo: 'pokemon',
+    redirectTo: 'login',
     pathMatch: 'full',
+  },
+  {
+    path: 'login',
+    loadChildren: () => import('./core/core.module').then((m) => m.CoreModule),
   },
 
   {

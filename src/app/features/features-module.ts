@@ -10,6 +10,7 @@ import { FormsModule } from '@angular/forms';
 import { PokemonDetail } from './pokemon/pokemon-detail/pokemon-detail';
 import { ProgressSpinnerModule } from 'primeng/progressspinner';
 import { ToastModule } from 'primeng/toast';
+import { DataViewModule } from 'primeng/dataview';
 
 @NgModule({
   declarations: [PokemonListComponent, PokemonDetail],

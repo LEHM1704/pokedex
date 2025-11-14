@@ -3,6 +3,7 @@ import { PokemonService } from '../../../core/service/pokemon.service';
 import { PaginatorState } from 'primeng/paginator';
 import { ActivatedRoute, Router } from '@angular/router';
 import { OnInit } from '@angular/core';
+import { DataViewLazyLoadEvent } from 'primeng/dataview';
 
 @Component({
   selector: 'app-pokemon-list',
