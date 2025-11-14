@@ -1,0 +1,140 @@
+<p-toast></p-toast>
+
+<div class="w-full h-screen flex flex-col items-center justify-center p-5 bg-gray-100">
+
+  <div class="w-full max-w-sm md:w-5/12 flex flex-col gap-4 p-8 bg-white rounded-lg shadow-md">
+
+    @if (!isRegisterView) {
+
+      <form #loginForm="ngForm" (ngSubmit)="onLogin(loginForm)">
+        
+        <div class="flex flex-col gap-2 w-full">
+          <label for="email">Email</label>
+          <input pInputText id="email" 
+                 type="email" [(ngModel)]="loginData.email" 
+                 name="email"
+                 required
+                 
+                 pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+                 
+                 #emailLogin="ngModel"
+                 class="w-full" />
+          
+          @if (emailLogin.invalid && (emailLogin.dirty || emailLogin.touched)) {
+            <small class="p-error">
+              @if (emailLogin.errors?.['required']) {
+                El email es obligatorio.
+              }
+              @if (emailLogin.errors?.['pattern']) {
+                El formato del email no es válido.
+              }
+            </small>
+          }
+        </div>
+        
+        <div class="flex flex-col gap-2 w-full mt-4">
+          <label for="password">Password</label>
+          <input pInputText id="password" type="password" 
+                 [(ngModel)]="loginData.password" 
+                 name="password" 
+                 required 
+                 #passwordLogin="ngModel" class="w-full" />
+          
+          @if (passwordLogin.invalid && (passwordLogin.dirty || passwordLogin.touched)) {
+            <small class="p-error">La contraseña es obligatoria.</small>
+          }
+        </div>
+        
+        <div class="flex w-full mt-4">
+          <button pButton type="submit" label="Login" icon="pi pi-user" class="w-full"></button>
+        </div>
+      
+      </form>
+      
+      <div class="text-center mt-2">
+        <p class="text-sm text-gray-600">
+          No tienes cuenta? 
+          <span (click)="cambioVista()" class="font-medium text-blue-600 hover:underline cursor-pointer">
+            Regístrate
+          </span>
+        </p>
+      </div>
+
+    } @else {
+
+      <form #registerForm="ngForm" (ngSubmit)="onRegister(registerForm)">
+
+        <div class="flex flex-col gap-2 w-full">
+          <label for="reg_email">Email</label>
+          <input pInputText id="reg_email" 
+                 type="email" 
+                 [(ngModel)]="registerData.email" 
+                 name="reg_email" 
+                 required
+                 
+                 pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+                 
+                 #emailRegister="ngModel"
+                 class="w-full" />
+          
+          @if (emailRegister.invalid && (emailRegister.dirty || emailRegister.touched)) {
+            <small class="p-error">
+              @if (emailRegister.errors?.['required']) {
+                El email es obligatorio.
+              }
+              @if (emailRegister.errors?.['pattern']) {
+                El formato del email no es válido.
+              }
+            </small>
+          }
+        </div>
+        
+       
+        
+        <div class="flex flex-col gap-2 w-full mt-4">
+          <label for="reg_password">Password</label>
+          <input pInputText id="reg_password" type="password" 
+                 [(ngModel)]="registerData.password" 
+                 name="reg_password" 
+                 required 
+                 #passwordRegister="ngModel"
+                 class="w-full" />
+          
+          @if (passwordRegister.invalid && (passwordRegister.dirty || passwordRegister.touched)) {
+            <small class="p-error">La contraseña es obligatoria.</small>
+          }
+        </div>
+        
+        <div class="flex flex-col gap-2 w-full mt-4">
+          <label for="reg_confirm">Confirmar Password</label>
+          <input pInputText id="reg_confirm" type="password" 
+                 [(ngModel)]="registerData.confirmPassword" 
+                 name="reg_confirm" 
+                 required 
+                 #confirmPasswordRegister="ngModel"
+                 class="w-full" />
+          
+          @if (confirmPasswordRegister.invalid && (confirmPasswordRegister.dirty || confirmPasswordRegister.touched)) {
+            <small class="p-error">Debe confirmar la contraseña.</small>
+          }
+        </div>
+
+        <div class="flex w-full mt-4">
+          <button pButton type="submit" label="Registrarse" icon="pi pi-user-plus" class="w-full"></button>
+        </div>
+      
+      </form>
+      
+      <div class="text-center mt-2">
+        <p class="text-sm text-gray-600">
+          Ya tienes cuenta? 
+          <span (click)="cambioVista()" class="font-medium text-blue-600 hover:underline cursor-pointer">
+            Inicia sesión
+          </span>
+        </p>
+      </div>
+
+    } 
+  </div>
+
+</div>

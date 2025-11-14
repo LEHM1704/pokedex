@@ -1,47 +1,69 @@
-<p-toast></p-toast> 
+<p-toast />
 
-<div class="p-6 max-w-4xl mx-auto">
-  
-  <p-button 
-    label="Volver" 
-    icon="pi pi-arrow-left" 
-    (click)="goBack()" 
-    styleClass="mb-4" 
+<div class="p-4 md:p-6 max-w-4xl mx-auto">
+
+  <p-button
+    label="Volver"
+    icon="pi pi-arrow-left"
+    (click)="goBack()"
+    styleClass="pb-4 w-full sm:w-auto" 
     severity="secondary"
   />
 
-  <div *ngIf="loading" class="flex flex-col justify-center items-center h-64">
-    <p-progress-spinner 
-      strokeWidth="4" 
-      animationDuration=".5s"
-      ariaLabel="loading"
-    />
-    <p class="mt-4 text-gray-500 font-semibold">Buscando en la Pokédex...</p>
-  </div>
-
-  <p-card *ngIf="!loading && pokemon" styleClass="shadow-xl overflow-hidden">
-    
-    <div class="flex flex-col md:flex-row gap-8">
-         <div class="flex-1 flex justify-center items-center bg-blue-50 rounded-xl p-8">
-            <img 
-              [src]="pokemon.sprites?.other?.['official-artwork']?.front_default" 
-              [alt]="pokemon.name"
-              class="w-64 h-64 object-contain drop-shadow-lg"
-            />
+  @if (loading) {
+    <div class="flex flex-col justify-center items-center h-64">
+      <p-progress-spinner
+        strokeWidth="4"
+        animationDuration=".5s"
+        ariaLabel="loading"
+      />
+      <p class="mt-4 text-gray-500 font-semibold animate-pulse">Buscando en la Pokédex...</p>
+    </div>
+  } 
+  
+  @else if (pokemon) {
+    <p-card styleClass="shadow-xl overflow-hidden">
+      
+      <div class="flex flex-col md:flex-row gap-6 md:gap-8">
+          
+          <div class="flex-1 flex justify-center items-center bg-blue-50 rounded-xl p-6 md:p-8">
+             <img
+               [src]="pokemon.sprites?.other?.['official-artwork']?.front_default"
+               [alt]="pokemon.name"
+               class="w-48 h-48 md:w-64 md:h-64 object-contain drop-shadow-lg transition-transform hover:scale-105 duration-300"
+             />
           </div>
-    
-          <div class="flex-1">
-            <h1 class="text-4xl font-bold text-gray-800 capitalize mb-2">
+
+          <div class="flex-1 flex flex-col justify-center text-center md:text-left">
+            
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-800 capitalize pb-2">
               {{ pokemon.name }}
             </h1>
-            <div class="space-y-3 mt-4">
-                <div *ngFor="let s of pokemon.stats" class="flex items-center">
-                    <span class="w-32 font-medium capitalize text-gray-600">{{ s.stat.name }}</span>
-                    <span class="font-bold">{{ s.base_stat }}</span>
-                </div>
+            
+            <div class="w-full h-1 bg-gray-100 rounded-full pb-4 mx-auto md:mx-0 max-w-[100px]"></div>
+
+            <div class="space-y-3 mt-2 w-full">
+                
+                @for (s of pokemon.stats; track s.stat.name) {
+                  
+                  <div class="flex items-center justify-between md:justify-start p-2 hover:bg-gray-50 rounded-lg transition-colors">
+                    
+                    <span class="text-gray-500 font-medium capitalize md:w-32 text-left">
+                        {{ s.stat.name }}
+                    </span>
+                    
+                    <div class="flex items-center gap-2">
+                        <span class="font-bold text-gray-800 text-lg">{{ s.base_stat }}</span>
+                    </div>
+
+                  </div>
+                  <div class="block md:hidden border-b border-gray-100 last:border-0"></div>
+                }
+
              </div>
           </div>
-    </div>
+      </div>
 
-  </p-card>
+    </p-card>
+  }
 </div>

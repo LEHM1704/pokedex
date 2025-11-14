@@ -9,11 +9,13 @@ import { ButtonModule } from 'primeng/button';
 import { HttpClient, provideHttpClient } from '@angular/common/http';
 import { AppRoutingModule } from './app-routing-module';
 import { App } from './app';
+import { MessageService } from 'primeng/api';
 
 @NgModule({
   declarations: [App],
   imports: [BrowserModule, AppRoutingModule, BrowserAnimationsModule, ButtonModule],
   providers: [
+    MessageService,
     provideBrowserGlobalErrorListeners(),
     provideHttpClient(),
     provideAnimationsAsync(),
