@@ -6,16 +6,33 @@ import { provideAnimationsAsync } from '@angular/platform-browser/animations/asy
 import { providePrimeNG } from 'primeng/config';
 import Aura from '@primeuix/themes/aura';
 import { ButtonModule } from 'primeng/button';
-import { HttpClient, provideHttpClient } from '@angular/common/http';
+import {
+  HTTP_INTERCEPTORS,
+  HttpClient,
+  HttpClientModule,
+  provideHttpClient,
+} from '@angular/common/http';
 import { AppRoutingModule } from './app-routing-module';
 import { App } from './app';
 import { MessageService } from 'primeng/api';
+import { AuthInterceptor } from './core/interceptors/auth_inteceptors';
 
 @NgModule({
   declarations: [App],
-  imports: [BrowserModule, AppRoutingModule, BrowserAnimationsModule, ButtonModule],
+  imports: [
+    BrowserModule,
+    AppRoutingModule,
+    BrowserAnimationsModule,
+    ButtonModule,
+    HttpClientModule,
+  ],
   providers: [
     MessageService,
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: AuthInterceptor,
+      multi: true, // 'multi: true' es crucial, permite tener múltiples interceptors
+    },
     provideBrowserGlobalErrorListeners(),
     provideHttpClient(),
     provideAnimationsAsync(),

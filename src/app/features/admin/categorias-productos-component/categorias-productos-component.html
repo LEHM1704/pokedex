@@ -1,0 +1,244 @@
+<p-toast></p-toast>
+
+<!-- 
+=====================================================
+  VISTA MAESTRO: LISTA DE CATEGORÍAS
+=====================================================
+-->
+@if (vistaActual === 'categorias') {
+  <div class="p-4 md:p-6">
+    
+    <h1 class="text-2xl font-bold text-gray-800 mb-4">Categorías y Productos</h1>
+    
+    <!-- Toolbar (Buscador y Botón Crear) -->
+    <div class="bg-white p-4 rounded-lg shadow-md border border-gray-200">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        
+        <div class="flex-1">
+          <h2 class="text-lg font-semibold text-gray-700">Listado de Categorías</h2>
+          <span class="p-input-icon-left mt-2 w-full flex items-center border border-gray-300 rounded py-2 px-3">
+            <i class="pi pi-search pr-2"></i>
+            <input pInputText type="text" 
+                   placeholder="Buscar categoría..." 
+                   class="w-full" 
+                   [(ngModel)]="terminoBusquedaCat"/>
+          </span>
+        </div>
+
+        <div class="flex-shrink-0 w-full md:w-auto pt-10">
+          <button pButton label="Crear Categoría" icon="pi pi-plus" class="w-full" (click)="abrirModalCrearCat()"></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lista de Categorías Clicable -->
+    <div class="mt-4 flex flex-col gap-3">
+      @for (categoria of categoriesFiltradas; track categoria.id) {
+        
+        <button (click)="seleccionarCategoria(categoria)" 
+                class="w-full text-left bg-white p-4 rounded-lg shadow-sm border border-gray-200 
+                       flex items-center gap-4
+                       transition-all hover:shadow-md hover:border-blue-300">
+          
+          <div class="flex-1">
+            <h3 class="text-lg font-bold text-gray-900">{{ categoria.nombre }}</h3>
+          </div>
+
+          <div class="flex-shrink-0">
+            @if (categoria.activo) {
+              <span class="text-xs font-semibold px-2 py-1 rounded-full bg-green-100 text-green-700">Activa</span>
+            } @else {
+              <span class="text-xs font-semibold px-2 py-1 rounded-full bg-red-100 text-red-700">Inactiva</span>
+            }
+          </div>
+
+          <!-- Acciones -->
+          <div class="flex-shrink-0 flex gap-2 justify-end" (click)="$event.stopPropagation()">
+            <button pButton pRipple icon="pi pi-pencil" class="p-button-text p-button-sm"
+                    (click)="abrirModalEditarCat(categoria)"></button>
+            
+            @if (categoria.activo) {
+              <button pButton pRipple icon="pi pi-trash" class="p-button-text p-button-danger p-button-sm"
+                      (click)="toggleEstadoCategoria(categoria)"></button>
+            } @else {
+              <button pButton pRipple icon="pi pi-check" class="p-button-text p-button-success p-button-sm"
+                      (click)="toggleEstadoCategoria(categoria)"></button>
+            }
+          </div>
+        </button>
+      } @empty {
+        <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-200 text-center text-gray-500">
+          @if (terminoBusquedaCat) {
+            <span>No se encontraron categorías con el nombre "{{ terminoBusquedaCat }}".</span>
+          } @else {
+            <span>No hay categorías creadas.</span>
+          }
+        </div>
+      }
+    </div>
+  </div>
+
+} @else {
+  <!-- 
+  =====================================================
+    VISTA DETALLE: LISTA DE PRODUCTOS
+  =====================================================
+  -->
+  <div class="p-4 md:p-6">
+    
+    <!-- Encabezado de Productos con botón "Volver" -->
+    <div class="flex items-center gap-4 mb-4">
+      <button pButton pRipple icon="pi pi-arrow-left" class="p-button-text" (click)="volverACategorias()"></button>
+      <h1 class="text-2xl font-bold text-gray-800">
+        {{ categoriaSeleccionada?.nombre }}
+        <span class="text-lg font-normal text-gray-600 ml-2">Productos</span>
+      </h1>
+    </div>
+
+    <!-- Toolbar de Productos (Buscador y Botón Crear) -->
+    <div class="bg-white p-4 rounded-lg shadow-md border border-gray-200">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        
+        <div class="flex-1">
+          <h2 class="text-lg font-semibold text-gray-700">Listado de Productos</h2>
+          <span class="p-input-icon-left mt-2 w-full">
+            <i class="pi pi-search"></i>
+            <input pInputText type="text" 
+                   placeholder="Buscar producto..." 
+                   class="w-full" 
+                   [(ngModel)]="terminoBusquedaProd"/>
+          </span>
+        </div>
+
+        <div class="flex-shrink-0 w-full md:w-auto">
+          <button pButton label="Crear Producto" icon="pi pi-plus" class="w-full" (click)="abrirModalCrearProd()"></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grid de Tarjetas de Productos (Mobile-First) -->
+    <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+      
+      @for (producto of productosFiltrados; track producto.id) {
+        
+        <div class="rounded-lg shadow border border-gray-200 overflow-hidden bg-white 
+                    flex flex-col">
+          
+          <!-- (Aquí iría la imagen del producto, si la tuviéramos) -->
+          <!-- <img src="{{ producto.imagenUrl || 'placeholder.jpg' }}" alt="{{ producto.nombre }}" class="h-40 w-full object-cover"> -->
+          
+          <div class="p-4 flex-grow">
+            <div class="flex justify-between items-start mb-2">
+              <span class="text-lg font-bold text-gray-800">{{ producto.nombre }}</span>
+              <span class="text-lg font-bold text-blue-600">S/ {{ producto.precio | number:'1.2-2' }}</span>
+            </div>
+            <p class="text-sm text-gray-600 mb-2">{{ producto.descripcion || 'Sin descripción' }}</p>
+            <p class="text-xs text-gray-500">Stock: {{ producto.stock }}</p>
+            
+            <span class="mt-2 inline-block text-xs font-semibold px-2 py-1 rounded-full" 
+                  [ngClass]="getEstadoClass(producto.activo)">
+              {{ producto.activo ? 'Activo' : 'Inactivo' }}
+            </span>
+          </div>
+          
+          <!-- Acciones del Producto -->
+          <div class="bg-gray-50 border-t border-gray-200 p-2 flex gap-2 justify-end">
+            <button pButton pRipple icon="pi pi-pencil" class="p-button-text p-button-sm"
+                    (click)="abrirModalEditarProd(producto)"></button>
+            @if (producto.activo) {
+              <button pButton pRipple icon="pi pi-eye-slash" class="p-button-text p-button-danger p-button-sm"
+                      (click)="toggleEstadoProducto(producto)"></button>
+            } @else {
+              <button pButton pRipple icon="pi pi-eye" class="p-button-text p-button-success p-button-sm"
+                      (click)="toggleEstadoProducto(producto)"></button>
+            }
+          </div>
+        </div>
+      } @empty {
+        <p class="text-gray-500 col-span-full">
+          @if (terminoBusquedaProd) {
+            <span>No se encontraron productos con el nombre "{{ terminoBusquedaProd }}".</span>
+          } @else {
+            <span>No hay productos en esta categoría.</span>
+          }
+        </p>
+      }
+    </div>
+
+  </div>
+}
+
+<!-- 
+=====================================================
+  MODALES
+=====================================================
+-->
+
+<!-- MODAL PARA CREAR/EDITAR CATEGORÍA -->
+<p-dialog 
+  [header]="modoModalCat === 'crear' ? 'Crear Categoría' : 'Editar Categoría'" 
+  [(visible)]="displayModalCat" 
+  [modal]="true" 
+  [style]="{width: '400px'}"
+  (onHide)="cerrarModalCat()">
+  
+  <div class="flex flex-col gap-2 p-4">
+    <label for="nombre-categoria" class="font-semibold text-gray-700">Nombre de la categoría*</label>
+    <input pInputText id="nombre-categoria" 
+           [(ngModel)]="nombreCategoria" />
+    <!-- (Aquí iría el input para la imagen y el dropdown de subcategoría) -->
+  </div>
+
+  <ng-template pTemplate="footer">
+    <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-text" (click)="cerrarModalCat()"></button>
+    <button pButton pRipple label="Guardar" icon="pi pi-check" (click)="guardarCategoria()"></button>
+  </ng-template>
+</p-dialog>
+
+
+<!-- MODAL PARA CREAR/EDITAR PRODUCTO -->
+<p-dialog 
+  [header]="modoModalProd === 'crear' ? 'Crear Producto' : 'Editar Producto'" 
+  [(visible)]="displayModalProd" 
+  [modal]="true" 
+  [style]="{width: '500px'}"
+  (onHide)="cerrarModalProd()">
+  
+  <div class="flex flex-col gap-4 p-4">
+    
+    <!-- Nombre -->
+    <div class="flex flex-col gap-2">
+      <label for="prod-nombre" class="font-semibold text-gray-700">Nombre*</label>
+      <input pInputText id="prod-nombre" [(ngModel)]="formNombreProd" />
+    </div>
+    
+    <!-- Descripción -->
+    <div class="flex flex-col gap-2">
+      <label for="prod-desc" class="font-semibold text-gray-700">Descripción</label>
+      <textarea pInputTextarea id="prod-desc" [(ngModel)]="formDescProd" [rows]="3"></textarea>
+    </div>
+
+    <!-- Precio y Stock (en una fila) -->
+    <div class="grid grid-cols-2 gap-4">
+      <!-- Precio -->
+      <div class="flex flex-col gap-2">
+        <label for="prod-precio" class="font-semibold text-gray-700">Precio (S/)*</label>
+        <p-inputNumber id="prod-precio" [(ngModel)]="formPrecioProd" 
+                       mode="decimal" [minFractionDigits]="2" [maxFractionDigits]="2" [min]="0">
+        </p-inputNumber>
+      </div>
+      <!-- Stock -->
+       
+      <div class="flex flex-col gap-2">
+        <label for="prod-stock" class="font-semibold text-gray-700">Stock (Uds.)</label>
+        <p-inputNumber id="prod-stock" [(ngModel)]="formStockProd" [min]="0"></p-inputNumber>
+      </div>
+    </div>
+    
+  </div>
+
+  <ng-template pTemplate="footer">
+    <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-text" (click)="cerrarModalProd()"></button>
+    <button pButton pRipple label="Guardar" icon="pi pi-check" (click)="guardarProducto()"></button>
+  </ng-template>
+</p-dialog>

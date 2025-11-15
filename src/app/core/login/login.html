@@ -3,6 +3,11 @@
 <div class="w-full h-screen flex flex-col items-center justify-center p-5 bg-gray-100">
 
   <div class="w-full max-w-sm md:w-5/12 flex flex-col gap-4 p-8 bg-white rounded-lg shadow-md">
+    <div class="text-center">
+      <i class="pi pi-user  " style="font-size: 2.5rem; color:blue;  font-weight: 500; "></i>
+      <h2 class="text-2xl font-bold text-gray-800">¡BIENVENIDO!</h2>
+      <p class="text-sm text-gray-600 mt-1">Por favor ingresa tu correo y contraseña para acceder</p>
+    </div>
 
     @if (!isRegisterView) {
 
@@ -11,14 +16,14 @@
         <div class="flex flex-col gap-2 w-full">
           <label for="email">Email</label>
           <input pInputText id="email" 
-                 type="email" [(ngModel)]="loginData.email" 
-                 name="email"
+                 type="email" [(ngModel)]="loginData.user_email" 
+                 name="email" placeholder="Ingresa tu email"
                  required
                  
                  pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
                  
                  #emailLogin="ngModel"
-                 class="w-full" />
+                 class="w-full"/> 
           
           @if (emailLogin.invalid && (emailLogin.dirty || emailLogin.touched)) {
             <small class="p-error">
@@ -35,8 +40,8 @@
         <div class="flex flex-col gap-2 w-full mt-4">
           <label for="password">Password</label>
           <input pInputText id="password" type="password" 
-                 [(ngModel)]="loginData.password" 
-                 name="password" 
+                 [(ngModel)]="loginData.user_password" 
+                 name="password"  placeholder="***********"
                  required 
                  #passwordLogin="ngModel" class="w-full" />
           

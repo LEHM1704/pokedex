@@ -1,16 +1,10 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { PokemonListComponent } from './pokemon/pokemon-list/pokemon-list';
-import { PokemonDetail } from './pokemon/pokemon-detail/pokemon-detail';
 
 const routes: Routes = [
   {
     path: '',
-    component: PokemonListComponent,
-  },
-  {
-    path: ':name',
-    component: PokemonDetail,
+    loadChildren: () => import('./admin/admin-module').then((m) => m.AdminModule),
   },
 ];
 

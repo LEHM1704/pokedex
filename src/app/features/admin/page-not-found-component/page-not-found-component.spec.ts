@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { PokemonList } from './pokemon-list';
+import { PageNotFoundComponent } from './page-not-found-component';
 
-describe('PokemonList', () => {
-  let component: PokemonList;
-  let fixture: ComponentFixture<PokemonList>;
+describe('PageNotFoundComponent', () => {
+  let component: PageNotFoundComponent;
+  let fixture: ComponentFixture<PageNotFoundComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [PokemonList]
+      declarations: [PageNotFoundComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(PokemonList);
+    fixture = TestBed.createComponent(PageNotFoundComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

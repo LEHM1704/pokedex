@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { PokemonDetail } from './pokemon-detail';
+import { AdminSidebar } from './admin-sidebar';
 
-describe('PokemonDetail', () => {
-  let component: PokemonDetail;
-  let fixture: ComponentFixture<PokemonDetail>;
+describe('AdminSidebar', () => {
+  let component: AdminSidebar;
+  let fixture: ComponentFixture<AdminSidebar>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [PokemonDetail]
+      declarations: [AdminSidebar]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(PokemonDetail);
+    fixture = TestBed.createComponent(AdminSidebar);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

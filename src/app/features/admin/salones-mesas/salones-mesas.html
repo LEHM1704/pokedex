@@ -1,0 +1,218 @@
+<p-toast></p-toast>
+
+@if (vistaActual === 'salones') {
+  <div class="p-4 md:p-6">
+    
+    <h1 class="text-2xl font-bold text-gray-800 mb-4">Salones y mesas</h1>
+    
+    <div class="bg-white p-4 rounded-lg shadow-md border border-gray-200">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        
+        <div class="flex-1">
+          <h2 class="text-lg font-semibold text-gray-700">Listado de salones</h2>
+          <span class="p-input-icon-left mt-2 w-full flex items-center border border-gray-300 rounded-lg px-3 py-2 ">
+            <i class="pi pi-search pr-2"></i>
+            <input pInputText type="text" 
+                   placeholder="Buscar..." 
+                   class="w-full" 
+                   [(ngModel)]="terminoBusqueda"/>
+          </span>
+        </div>
+
+        <div class="flex-shrink-0 w-full md:w-auto pt-10">
+          <button pButton label="Crear Salón" icon="pi pi-plus" class="w-full" (click)="abrirModalCrear()"></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-4 flex flex-col gap-3">
+      @for (salon of salonesFiltrados; track salon.id) {
+        
+        <button (click)="seleccionarSalon(salon)" 
+                class="w-full text-left bg-white p-4 rounded-lg shadow-sm border border-gray-200 
+                       flex flex-col md:flex-row md:items-center gap-4
+                       transition-all hover:shadow-md hover:border-blue-300">
+          
+          <div class="flex-1">
+            <h3 class="text-lg font-bold text-gray-900">{{ salon.nombre }}</h3>
+            <p class="text-sm text-gray-600">{{ salon.cantidadMesas }} mesas</p>
+          </div>
+
+          <div class="flex-shrink-0">
+            @if (salon.activo) {
+              <span class="text-xs font-semibold px-2 py-1 rounded-full bg-green-100 text-green-700">Activo</span>
+            } @else {
+              <span class="text-xs font-semibold px-2 py-1 rounded-full bg-red-100 text-red-700">Inactivo</span>
+            }
+          </div>
+
+          <div class="flex-shrink-0 flex gap-2 justify-end" (click)="$event.stopPropagation()">
+            <button pButton pRipple label="Editar" icon="pi pi-pencil" class="p-button-text p-button-sm"
+                    (click)="abrirModalEditar(salon)"></button>
+            
+            @if (salon.activo) {
+              <button pButton pRipple label="Inactivar" icon="pi pi-trash" class="p-button-text p-button-danger p-button-sm"
+                      (click)="toggleEstado(salon)"></button>
+            } @else {
+              <button pButton pRipple label="Activar" icon="pi pi-check" class="p-button-text p-button-success p-button-sm"
+                      (click)="toggleEstado(salon)"></button>
+            }
+          </div>
+
+        </button> } @empty {
+        <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-200 text-center text-gray-500">
+          @if (terminoBusqueda) {
+            <span>No se encontraron salones con el nombre "{{ terminoBusqueda }}".</span>
+          } @else {
+            <span>No hay salones creados.</span>
+          }
+        </div>
+      }
+    </div>
+  </div>
+
+} @else {
+  <div class="p-4 md:p-6">
+    
+    <div class="flex items-center gap-4 mb-4">
+      <button pButton pRipple icon="pi pi-arrow-left" class="p-button-text" (click)="volverASalones()"></button>
+      <h1 class="text-2xl font-bold text-gray-800">
+        {{ salonSeleccionado?.nombre }}
+        <span class="text-lg font-normal text-gray-600 ml-2">Mesas</span>
+      </h1>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+      
+      @for (mesa of mesas; track mesa.id) {
+        
+        <div class="rounded-lg shadow border border-gray-200 overflow-hidden bg-white">
+          
+          <div class="p-4">
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-xl font-bold text-gray-800">{{ mesa.nombre }}</span>
+              @if (mesa.pedidosActivos) {
+                <span class="text-sm font-semibold text-gray-700">{{ mesa.pedidosActivos }} pedidos</span>
+              }
+            </div>
+
+            <span class="text-xs font-semibold px-2 py-1 rounded-full" [ngClass]="getEstadoClass(mesa.estado)">
+              {{ mesa.estado | titlecase }}
+            </span>
+            
+            @if (mesa.meseroAsignado) {
+              <div class="mt-3 flex items-center gap-2 text-sm text-gray-600">
+                <i class="pi pi-user"></i>
+                <span>{{ mesa.meseroAsignado }}</span>
+              </div>
+            }
+          </div>
+          
+          <button (click)="abrirModalEditarMesa(mesa)"
+                  class="w-full bg-gray-50 text-gray-700 p-2 font-semibold hover:bg-gray-100
+                         border-t border-gray-200 flex items-center justify-center gap-2">
+            <i class="pi pi-pencil text-sm"></i>
+            <span>Editar Nombre</span>
+          </button>
+        </div>
+      } @empty {
+        <p class="text-gray-500 col-span-full">No hay mesas en este salón.</p>
+      }
+    </div>
+
+  </div>
+}
+
+<p-dialog 
+  header="Crear Salón" 
+  [(visible)]="displayModalCrear" 
+  [modal]="true" 
+  [style]="{width: '500px'}"
+  (onHide)="cerrarModalCrear()">
+  
+  <div class="flex flex-col gap-6 p-4">
+    <div class="flex flex-col items-center gap-3">
+      <label class="font-semibold text-gray-700">Cantidad de mesas</label>
+      <div class="flex items-center gap-4">
+        <button pButton type="button" icon="pi pi-minus" class="p-button-outlined" 
+                (click)="decrementar('crear')" [disabled]="cantidadMesasCrear === 0"></button>
+        <span class="text-3xl font-bold text-gray-800 w-16 text-center">
+          {{ cantidadMesasCrear | number:'2.0-0' }}
+        </span>
+        <button pButton type="button" icon="pi pi-plus" class="p-button-outlined"
+                (click)="incrementar('crear')"></button>
+      </div>
+    </div>
+    <div class="flex flex-col gap-2">
+      <label for="nombre-salon-crear" class="font-semibold text-gray-700">Nombre del salón</label>
+      <input pInputText id="nombre-salon-crear" placeholder="Ejm: Terraza" [(ngModel)]="nombreNuevoSalon" />
+    </div>
+  </div>
+
+  <ng-template pTemplate="footer">
+    <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-text" (click)="cerrarModalCrear()"></button>
+    <button pButton pRipple label="Guardar cambios" icon="pi pi-check" (click)="guardarSalon()"></button>
+  </ng-template>
+</p-dialog>
+
+
+<p-dialog 
+  header="Editar Salón" 
+  [(visible)]="displayModalEditar" 
+  [modal]="true" 
+  [style]="{width: '500px'}"
+  (onHide)="cerrarModalEditar()">
+  
+  <div class="flex flex-col gap-6 p-4">
+    <div class="flex flex-col items-center gap-3">
+      <label class="font-semibold text-gray-700">Cantidad de mesas</label>
+      <div class="flex items-center gap-4">
+        <button pButton type="button" icon="pi pi-minus" class="p-button-outlined" 
+                (click)="decrementar('editar')" [disabled]="cantidadMesasEditar === 0"></button>
+        <span class="text-3xl font-bold text-gray-800 w-16 text-center">
+          {{ cantidadMesasEditar | number:'2.0-0' }}
+        </span>
+        <button pButton type="button" icon="pi pi-plus" class="p-button-outlined"
+                (click)="incrementar('editar')"></button>
+      </div>
+    </div>
+    <div class="flex flex-col gap-2">
+      <label for="nombre-salon-editar" class="font-semibold text-gray-700">Nombre del salón</label>
+      <input pInputText id="nombre-salon-editar" 
+             placeholder="Ejm: Terraza" 
+             [(ngModel)]="nombreSalonEditar" />
+    </div>
+  </div>
+
+  <ng-template pTemplate="footer">
+    <button pButton pRipple 
+            label="Cancelar" 
+            icon="pi pi-times" 
+            class="p-button-text" 
+            (click)="cerrarModalEditar()"></button>
+    <button pButton pRipple 
+            label="Guardar cambios" 
+            icon="pi pi-check" 
+            (click)="actualizarSalonGuardar()"></button>
+  </ng-template>
+</p-dialog>
+
+
+<p-dialog 
+  header="Editar Nombre de Mesa" 
+  [(visible)]="displayModalEditarMesa" 
+  [modal]="true" 
+  [style]="{width: '400px'}"
+  (onHide)="cerrarModalEditarMesa()">
+  
+  <div class="flex flex-col gap-2 p-4">
+    <label for="nombre-mesa-editar" class="font-semibold text-gray-700">Nombre de la mesa</label>
+    <input pInputText id="nombre-mesa-editar" 
+           [(ngModel)]="nombreMesaEditar" />
+  </div>
+
+  <ng-template pTemplate="footer">
+    <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-text" (click)="cerrarModalEditarMesa()"></button>
+    <button pButton pRipple label="Guardar" icon="pi pi-check" (click)="guardarMesaEditada()"></button>
+  </ng-template>
+</p-dialog>
